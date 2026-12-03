@@ -14,6 +14,7 @@
   --font-sans: "Maven Pro", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
   --font-script: "Allura", cursive, serif;
+  --font-pill: "Roboto", ui-sans-serif, system-ui, sans-serif; /* Profile pills */
 
   --color-brand: #b6ff00;        /* header, footer, hero title, tagline */
   --color-sage: #87a96b;         /* quote banner background */
@@ -27,6 +28,20 @@
   --color-link: #0000ff;         /* nav hover + Undarflow button */
   --color-link-hover: #007f7f;   /* Undarflow button hover */
   --color-menu-hover: #ffff00;   /* dropdown item hover background */
+
+  --color-ink: #2b2c27;          /* big section headings, sub-headings */
+  --color-muted: #898989;        /* timeline dates */
+  --color-mint: #ccffcc;         /* Story page background */
+  --color-divider: #008888;      /* dashed section borders */
+  --color-olive: #4b5320;        /* Profile buttons + divider */
+  --color-olive-light: #568203;  /* Profile button gradient start */
+
+  /* Profile "pill" rows */
+  --color-pill-red: #ed2f48;
+  --color-pill-pink: #ff7f7f;
+  --color-pill-blue: #3897f1;
+  --color-pill-purple: #9d00ff;
+  --color-pill-orange: #fe8d31;
 
   --breakpoint-*: initial;
   --breakpoint-sm: 480px;
@@ -43,4 +58,12 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-bold;
   }
+
+  /* Oxygen's global heading scale (measured from the original at each breakpoint) */
+  h1 { font-size: 52px; line-height: 1.15; }
+  h2 { font-size: 44px; line-height: 1.2; }
+  h3 { font-size: 36px; line-height: 1.15; }
+  @media (min-width: 768px)  { h1 { font-size: 68px; } h2 { font-size: 51px; } }
+  @media (min-width: 992px)  { h1 { font-size: 88px; } h2 { font-size: 52px; } h3 { font-size: 44px; } }
+  @media (min-width: 1121px) { h1 { font-size: 100px; } }
 }
