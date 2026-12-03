@@ -1,16 +1,40 @@
-# React + Vite
+# Undarfly Universe (React + Vite + Tailwind)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Converted from the Oxygen Builder export of fly.undarr.com. Header, Footer and Home are done;
+the other pages are `ComingSoon` stubs wired to the original URL slugs.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # outputs dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Structure
+```
+src/
+  components/  Header, NavMenu, Footer, Layout, Hero, QuoteBanner, LearnMore, SocialIcons, ScrollToTop
+  pages/       Home, ComingSoon, NotFound
+  data/        nav.js (menu), site.js (copy, links, card content)
+  lib/         scroll.js
+  index.css    Tailwind v4 @theme: colors, fonts, breakpoints
+public/images/ every image from wp-content/uploads (flat, original file names)
+```
 
-## React Compiler
+## Design tokens (from `universal.css`, `51.css`, `61.css`)
+| Token | Value |
+|---|---|
+| Brand lime (header, footer, hero title) | `#b6ff00` |
+| Quote banner | `#87a96b` |
+| Label / card overlay | `#566d8f` (overlay at 80%) |
+| Caption / body text | `#3b3c38` / `#404040` |
+| Footer divider / social hover | `#d7193d` / `#e64034` |
+| Social circles | `#ff4c1c` |
+| Nav hover / Undarflow button | `#0000ff`, hover `#007f7f` |
+| Dropdown item hover | `#ffff00` |
+| Fonts | Maven Pro (body), Oswald (headings), Allura (#DreamBig) — Google Fonts |
+| Container | 1120px max, 20px side padding |
+| Breakpoints | sm 480 · md 768 · lg 992 · nav 1121 (Oxygen max-widths 479 / 767 / 991 / 1120, +1px) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Notes
+- Deep links (e.g. `/profile`) need an SPA fallback on your host (serve `index.html` for unknown paths).
+- `src/data/site.js` → `quote.lines` holds placeholders; paste the two lines from the original page.
